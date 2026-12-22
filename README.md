@@ -5,25 +5,6 @@ Which skills do tech job posts ask for right now? A scheduled Python script chec
 ![Most requested skills](chart.svg)
 
 <!-- stats:start -->
-**Last update:** 2026-12-22 · **Job posts analysed:** 266 · **Sources that responded:** Remotive, Arbeitnow, Jobicy · **Days tracked:** 1
-
-| # | Skill | Posts | Share | vs 7 updates ago |
-|--:|---|--:|--:|--:|
-| 1 | Python | 100 | 37.6% | n/a |
-| 2 | Kubernetes | 77 | 28.9% | n/a |
-| 3 | AWS | 71 | 26.7% | n/a |
-| 4 | LLMs | 70 | 26.3% | n/a |
-| 5 | CI/CD | 64 | 24.1% | n/a |
-| 6 | Docker | 58 | 21.8% | n/a |
-| 7 | React | 53 | 19.9% | n/a |
-| 8 | TypeScript | 52 | 19.5% | n/a |
-| 9 | Java | 48 | 18.0% | n/a |
-| 10 | Azure | 47 | 17.7% | n/a |
-| 11 | SQL | 43 | 16.2% | n/a |
-| 12 | GCP | 39 | 14.7% | n/a |
-| 13 | PostgreSQL | 36 | 13.5% | n/a |
-| 14 | Terraform | 33 | 12.4% | n/a |
-| 15 | Angular | 25 | 9.4% | n/a |
 <!-- stats:end -->
 
 ## How it works
