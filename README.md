@@ -49,6 +49,7 @@ pip install pytest && python -m pytest
 
 - The sources lean towards remote jobs and Europe (mostly Germany), so this is not the whole job market.
 - A mention does not always mean a requirement.
+- Tech roles are picked by job title. When a title is unclear, the post must also mention several tracked skills, which can nudge shares up slightly.
 - Only totals are stored, not the job posts.
 
 ## Sources

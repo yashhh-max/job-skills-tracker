@@ -78,16 +78,19 @@ SKILLS = {
 TECH = re.compile(
     r"software|developer|entwickler|front.?end|back.?end|full.?stack|dev(?:sec)?ops|programmer"
     r"|\bdata (?:scientist|analyst|architect)|\bdata\b.*\bengineer|machine learning"
-    r"|\b(?:ml|ai|sre|qa|cloud|sdet)\b|site reliability|(?:platform|security) engineer"
+    r"|\b(?:ml|ai|llm|sre|qa|cloud|sdet)\b|site reliability|(?:platform|security) engineer"
     r"|\b(?:embedded|mobile|android|ios)\b.*\bengineer", re.I)
-# Never tech roles, even though the title may contain "developer" or "engineer".
-NEVER_TECH = re.compile(r"business develop|\bsales (?:engineer|develop)|recruiter", re.I)
+# Not software roles, even though the title or post may look like one.
+NEVER_TECH = re.compile(
+    r"business develop|\bsales (?:engineer|develop)|recruiter|account (?:executive|manager)|\bgtm\b|value engineer"
+    r"|\basic\b|\bpcb\b|data cent(?:er|re) (?:engineer|technician)", re.I)
 BUILDER = re.compile(
-    r"engineer|developer|entwickler|programmer|programmier|scientist|architect|dev(?:sec)?ops|\b(?:sre|sdet)\b", re.I)
-# Titles that mention AI or software without being a hands-on role, unless BUILDER also matches.
+    r"engineer|developer|entwickler|ontwikkelaar|d[ée]veloppeu|ing[ée]nieur|programm(?:er|ier)|programador"
+    r"|scientist|researcher|architect|tech lead|dev(?:sec)?ops|\b(?:sre|sdet)\b", re.I)
+CONSULTANT = re.compile(r"consultant|berater", re.I)
 OTHER_ROLE = re.compile(
-    r"\bsales|vertrieb|marketing|customer success|account (?:executive|manager)|counsel|strategist|chief of staff"
-    r"|manager|consultant|auditor|scrum master|paid growth|adoption expert", re.I)
+    r"\bsales|vertrieb|marketing|customer success|counsel|strategist|chief of staff"
+    r"|manager|auditor|scrum master|paid growth|adoption expert", re.I)
 
 
 def clean_html(text):
@@ -96,18 +99,31 @@ def clean_html(text):
     return " ".join(html.unescape(text).split())
 
 
-def is_tech_job(title):
-    if not TECH.search(title) or NEVER_TECH.search(title):
-        return False
-    return bool(BUILDER.search(title)) or not OTHER_ROLE.search(title)
-
-
 def find_skills(text):
     return {name for name, pattern in SKILLS.items() if pattern.search(text)}
 
 
+def is_tech_job(title, text=""):
+    """Judge by the title first; when the title is unclear, ask for skills in the post as proof."""
+    if NEVER_TECH.search(title):
+        return False
+    tech, builder = bool(TECH.search(title)), bool(BUILDER.search(title))
+    if tech and builder:
+        return True
+    skills = len(find_skills(f"{title} {text}"))
+    if builder:  # "Product Engineer" may be software or mechanical
+        return skills >= 3
+    if not tech or OTHER_ROLE.search(title):
+        return False
+    return skills >= (5 if CONSULTANT.search(title) else 2)
+
+
 def dedupe(jobs):
-    return list({(j.title.strip().lower(), j.company.strip().lower()): j for j in jobs}.values())
+    """Drop repeats, including one job posted per country as "Title (Remote - Ireland)"."""
+    def key(job):
+        title = re.sub(r"\(remote[^)]*\)", "", job.title, flags=re.I)
+        return title.strip().lower(), job.company.strip().lower()
+    return list({key(j): j for j in jobs}.values())
 
 
 def count_skills(jobs):
@@ -115,10 +131,12 @@ def count_skills(jobs):
 
 
 def fetch_json(url, attempts=3):
+    if not url.startswith("https://"):
+        raise ValueError(f"only https is allowed: {url}")
     request = urllib.request.Request(url, headers={"User-Agent": "job-skills-tracker/1.0"})
     for attempt in range(1, attempts + 1):
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with urllib.request.urlopen(request, timeout=30) as response:  # nosec B310 - https checked above
                 return json.load(response)
         except (OSError, ValueError):  # network errors and invalid JSON
             if attempt == attempts:
@@ -154,7 +172,7 @@ def collect(sources):
     jobs, ok, failed = [], [], {}
     for name, fetch in sources.items():
         try:
-            found = [j for j in fetch() if is_tech_job(j.title)]
+            found = [j for j in fetch() if is_tech_job(j.title, j.text)]
             if not found:
                 raise ValueError("no tech jobs returned")
         except Exception as error:  # one broken source must not stop the others

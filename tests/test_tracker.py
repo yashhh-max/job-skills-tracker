@@ -146,3 +146,38 @@ def test_fetch_retries_then_succeeds(monkeypatch):
     monkeypatch.setattr("time.sleep", lambda seconds: None)
     assert t.fetch_json("https://example.com") == {"jobs": []}
     assert len(calls) == 3
+
+
+STACK = "Python, Java, AWS, Docker, SQL"
+
+
+@pytest.mark.parametrize("title,text,expected", [
+    ("Senior Java/Angular Engineer", STACK, True),
+    ("Tech Lead - Terminal", STACK, True),
+    ("Product Engineer", STACK, True),
+    ("Product Engineer", "Mechanical parts", False),
+    ("Machine Learning Consultant", STACK, True),
+    ("AI Consultant", "Workshops for clients", False),
+    ("IT Specialist Backend Platform", "", False),
+    ("Junior Data Analyst", "SQL and Python", True),
+    ("LLM Engineer", "", True),
+    ("Développeur Senior", STACK, True),
+    ("Enterprise Account Executive", STACK, False),
+    ("Senior Technical Account Manager", STACK, False),
+    ("GTM Engineer", STACK, False),
+    ("Senior Product Manager, AI", STACK, False),
+    ("Graduate ASIC Front-End Design Engineer", "", False),
+    ("Data Center Engineer", "", False),
+])
+def test_job_filter_uses_title_and_post_text(title, text, expected):
+    assert t.is_tech_job(title, text) is expected
+
+
+def test_same_job_in_many_countries_counts_once():
+    jobs = [job(title=f"LLM Engineer (Remote - {c})") for c in ("Ireland", "Greece")]
+    assert len(t.dedupe(jobs + [job(title="LLM Engineer (Senior)")])) == 2
+
+
+def test_fetch_refuses_anything_but_https():
+    with pytest.raises(ValueError):
+        t.fetch_json("file:///etc/passwd")
