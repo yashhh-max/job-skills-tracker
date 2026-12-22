@@ -2,10 +2,9 @@ name: Daily skills update
 
 on:
   schedule:
-    - cron: "17 3 * * *" # 08:47 India time
-    - cron: "19 8 22 12 *" # one-time timer test, to be removed
-    - cron: "43 9 * * *" # 15:13 India time, backup in case GitHub skips the first run
-  workflow_dispatch:
+    - cron: "17 3 * * *" # 08:47 India time, backup for the outside timer
+    - cron: "43 9 * * *" # 15:13 India time, second backup
+  workflow_dispatch: # started by cron-job.org each morning, or by hand
 
 permissions:
   contents: write
@@ -28,7 +27,7 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$SCHEDULE" = "43 9 * * *" ] && grep -q "\"date\": \"$(date -u +%F)\"" data/history.json; then
+          if [ -n "$SCHEDULE" ] && grep -q "\"date\": \"$(date -u +%F)\"" data/history.json; then
             echo "Today is already saved, nothing to do"
           else
             python tracker.py
