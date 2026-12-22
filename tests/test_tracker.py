@@ -1,3 +1,4 @@
+import io
 import json
 import sys
 from pathlib import Path
@@ -87,3 +88,61 @@ def test_run_fails_without_writing_when_data_is_thin(tmp_path, bad):
     root = make_root(tmp_path)
     assert t.run(root, "2026-01-01", bad) == 1
     assert not (root / "data/history.json").exists()
+
+
+@pytest.mark.parametrize("text,skill,expected", [
+    ("Kubernetes, and Go or Python", "Go", True),
+    ("Services are written in Go. Join us", "Go", True),
+    ("C++, Java, Go oder C#", "Go", True),
+    ("Go Above & Beyond", "Go", False),
+    ("bis zum Go-live", "Go", False),
+    ("Vinted Go enhances the shipping", "Go", False),
+    ("Angular, Node (Nest), React", "Node.js", True),
+    ("upgrade to Node 20", "Node.js", True),
+    ("single-node installations", "Node.js", False),
+    ("integrating AI/ML models", "Machine learning", True),
+    ("500 ml bottle", "Machine learning", False),
+    ("ASP.NET Core", ".NET", True),
+    ("visit example.net today", ".NET", False),
+])
+def test_skill_edge_cases_from_real_posts(text, skill, expected):
+    assert (skill in t.find_skills(text)) is expected
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("Senior Legal Counsel - Product & AI", False),
+    ("Chief of Staff (100%, AI operations)", False),
+    ("Mitarbeiter Vertrieb landwirtschaftliche Software", False),
+    ("AI Product Manager", False),
+    ("Sales Engineer, Cloud", False),
+    ("Salesforce Developer", True),
+    ("Software Engineer, Marketing Platform", True),
+    ("DevSecOps Engineer", True),
+    ("Embedded Engineer", True),
+    ("Senior Mobile Product Engineer: Kotlin", True),
+    ("Junior Data & Automation Engineer", True),
+    ("Lead SRE / DevOps", True),
+])
+def test_job_filter_on_real_titles(title, expected):
+    assert t.is_tech_job(title) is expected
+
+
+def test_malformed_post_does_not_lose_the_source(monkeypatch):
+    posts = [{"title": None}, {"title": "Data Engineer", "company_name": "A", "description": "SQL"}]
+    monkeypatch.setattr(t, "fetch_json", lambda url: {"jobs": posts})
+    jobs, ok, _ = t.collect({"Remotive": t.remotive})
+    assert (len(jobs), ok) == (1, ["Remotive"])
+
+
+def test_fetch_retries_then_succeeds(monkeypatch):
+    calls = []
+
+    def flaky(request, timeout):
+        calls.append(1)
+        if len(calls) < 3:
+            raise OSError("temporary")
+        return io.BytesIO(b'{"jobs": []}')
+    monkeypatch.setattr(t.urllib.request, "urlopen", flaky)
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    assert t.fetch_json("https://example.com") == {"jobs": []}
+    assert len(calls) == 3

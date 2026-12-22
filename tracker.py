@@ -6,6 +6,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
@@ -35,8 +36,11 @@ SKILLS = {
     "Java": _word("java"),
     "C++": _word(r"c\+\+"),
     "C#": _word("c#"),
-    ".NET": re.compile(r"(?<!\w)\.net\b(?!\.)", re.I),
-    "Go": re.compile(r"\b[Gg]olang\b|\bGo\b(?=\s*[,/;)|])"),
+    ".NET": re.compile(r"(?:(?<!\w)|\b(?:asp|ado|vb))\.net\b", re.I),
+    # "Go" only counts inside a list ("Go, Rust", "Go or Python") or after "in" ("written in Go.").
+    "Go": re.compile(
+        r"\b[Gg]olang\b|\bGo\b(?=\s*[,/;)|]|\s+(?:or|and|oder|und|et|ou)\s+[A-Z])"
+        r"|\b(?:in|or|and|oder|und|et|ou|en)\s+Go\b(?=\s*(?:[.,;:)]|$))"),
     "Rust": _word("Rust", 0),
     "PHP": _word("php"),
     "Ruby": _word("(?:ruby|rails)"),
@@ -51,7 +55,7 @@ SKILLS = {
     "Next.js": _word(r"next\.?js"),
     "Angular": _word("angular"),
     "Vue": _word(r"vue(?:\.?js)?"),
-    "Node.js": _word(r"node(?:\.?js)"),
+    "Node.js": re.compile(r"\b[Nn]ode ?\.?(?:js|JS)\b|\bNode\b(?=\s*[(,/&]|\s+\d)"),
     "Django": _word("django"),
     "FastAPI": _word("fastapi"),
     "Spring Boot": _word("spring ?boot"),
@@ -68,14 +72,22 @@ SKILLS = {
     "RAG": _word("RAG", 0),
     "LangChain": _word("(?:langchain|langgraph)"),
     "PyTorch": _word("pytorch"),
-    "Machine learning": _word("(?:machine learning|maschinelles lernen)"),
+    "Machine learning": re.compile(r"(?i:machine[ -]learning|maschinelles lernen)|\bML\b"),
 }
 
 TECH = re.compile(
-    r"software|developer|entwickler|front.?end|back.?end|full.?stack|devops|programmer"
-    r"|\bdata (?:engineer|scientist|analyst)|machine learning|\b(?:ml|ai|sre|qa|cloud)\b"
-    r"|site reliability|platform engineer|security engineer", re.I)
-NOT_TECH = re.compile(r"\bsales|business develop|account (?:executive|manager)|recruiter|marketing", re.I)
+    r"software|developer|entwickler|front.?end|back.?end|full.?stack|dev(?:sec)?ops|programmer"
+    r"|\bdata (?:scientist|analyst|architect)|\bdata\b.*\bengineer|machine learning"
+    r"|\b(?:ml|ai|sre|qa|cloud|sdet)\b|site reliability|(?:platform|security) engineer"
+    r"|\b(?:embedded|mobile|android|ios)\b.*\bengineer", re.I)
+# Never tech roles, even though the title may contain "developer" or "engineer".
+NEVER_TECH = re.compile(r"business develop|\bsales (?:engineer|develop)|recruiter", re.I)
+BUILDER = re.compile(
+    r"engineer|developer|entwickler|programmer|programmier|scientist|architect|dev(?:sec)?ops|\b(?:sre|sdet)\b", re.I)
+# Titles that mention AI or software without being a hands-on role, unless BUILDER also matches.
+OTHER_ROLE = re.compile(
+    r"\bsales|vertrieb|marketing|customer success|account (?:executive|manager)|counsel|strategist|chief of staff"
+    r"|manager|consultant|auditor|scrum master|paid growth|adoption expert", re.I)
 
 
 def clean_html(text):
@@ -85,7 +97,9 @@ def clean_html(text):
 
 
 def is_tech_job(title):
-    return bool(TECH.search(title)) and not NOT_TECH.search(title)
+    if not TECH.search(title) or NEVER_TECH.search(title):
+        return False
+    return bool(BUILDER.search(title)) or not OTHER_ROLE.search(title)
 
 
 def find_skills(text):
@@ -100,29 +114,37 @@ def count_skills(jobs):
     return Counter(s for j in jobs for s in find_skills(f"{j.title} {j.text}"))
 
 
-def fetch_json(url):
+def fetch_json(url, attempts=3):
     request = urllib.request.Request(url, headers={"User-Agent": "job-skills-tracker/1.0"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except (OSError, ValueError):  # network errors and invalid JSON
+            if attempt == attempts:
+                raise
+            time.sleep(5 * attempt)
+
+
+def to_job(post, title, company, description):
+    """Build a Job from an API post; missing fields become empty text instead of crashing."""
+    tags = ", ".join(map(str, post.get("tags") or []))
+    return Job(clean_html(post.get(title)), post.get(company) or "", f"{clean_html(post.get(description))} {tags}")
 
 
 def remotive():
     data = fetch_json("https://remotive.com/api/remote-jobs?category=software-dev")
-    return [Job(j["title"], j["company_name"], clean_html(j["description"]) + " " + ", ".join(j.get("tags") or []))
-            for j in data["jobs"]]
+    return [to_job(p, "title", "company_name", "description") for p in data["jobs"]]
 
 
 def arbeitnow():
-    jobs = []
-    for page in (1, 2, 3):
-        data = fetch_json(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
-        jobs += [Job(j["title"], j["company_name"], clean_html(j["description"])) for j in data["data"]]
-    return jobs
+    pages = [fetch_json(f"https://www.arbeitnow.com/api/job-board-api?page={n}") for n in (1, 2, 3)]
+    return [to_job(p, "title", "company_name", "description") for page in pages for p in page["data"]]
 
 
 def jobicy():
     data = fetch_json("https://jobicy.com/api/jobs?count=100&industry=engineering")
-    return [Job(clean_html(j["jobTitle"]), j["companyName"], clean_html(j["jobDescription"])) for j in data["jobs"]]
+    return [to_job(p, "jobTitle", "companyName", "jobDescription") for p in data["jobs"]]
 
 
 SOURCES = {"Remotive": remotive, "Arbeitnow": arbeitnow, "Jobicy": jobicy}

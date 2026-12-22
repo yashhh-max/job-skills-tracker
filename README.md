@@ -28,7 +28,7 @@ Which skills do tech job posts ask for right now? A scheduled Python script chec
 
 ## How it works
 
-1. [GitHub Actions](.github/workflows/daily.yml) runs the tests, then `tracker.py`, once a day.
+1. [GitHub Actions](.github/workflows/daily.yml) runs the tests, then `tracker.py`, once a day. A second run later in the day only acts if the first was missed.
 2. The script downloads current posts, keeps tech roles, and removes duplicates.
 3. Each skill is counted once per post, using patterns that tell Java from JavaScript and Go from "go".
 4. Totals go to [`data/history.json`](data/history.json), and the chart and table are redrawn.
