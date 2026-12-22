@@ -1,0 +1,31 @@
+name: Daily skills update
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # 08:47 India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest && python -m pytest -q
+      - run: python tracker.py
+      - name: Commit the new data
+        run: |
+          git config user.name "yashhh-max"
+          git config user.email "197645662+yashhh-max@users.noreply.github.com"
+          git add data/history.json chart.svg README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "data: daily skills update (automated)"
+          git push
