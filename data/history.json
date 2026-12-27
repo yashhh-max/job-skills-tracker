@@ -253,5 +253,56 @@
    "TypeScript": 66,
    "Vue": 15
   }
+ },
+ {
+  "date": "2026-12-27",
+  "jobs": 251,
+  "sources": [
+   "Remotive",
+   "Arbeitnow",
+   "Jobicy"
+  ],
+  "skills": {
+   ".NET": 19,
+   "AWS": 57,
+   "Angular": 11,
+   "Azure": 51,
+   "C#": 21,
+   "C++": 24,
+   "CI/CD": 63,
+   "Django": 2,
+   "Docker": 41,
+   "FastAPI": 4,
+   "GCP": 38,
+   "Go": 33,
+   "GraphQL": 8,
+   "Java": 45,
+   "JavaScript": 20,
+   "Kafka": 19,
+   "Kotlin": 21,
+   "Kubernetes": 58,
+   "LLMs": 59,
+   "LangChain": 8,
+   "Linux": 35,
+   "Machine learning": 77,
+   "MongoDB": 8,
+   "MySQL": 8,
+   "Next.js": 7,
+   "Node.js": 23,
+   "PHP": 5,
+   "PostgreSQL": 47,
+   "PyTorch": 18,
+   "Python": 120,
+   "RAG": 14,
+   "React": 40,
+   "Redis": 9,
+   "Ruby": 10,
+   "Rust": 9,
+   "SQL": 59,
+   "Spring Boot": 7,
+   "Terraform": 26,
+   "TypeScript": 51,
+   "Vue": 13
+  }
  }
 ]
