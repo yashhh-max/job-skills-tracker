@@ -1,66 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 534" role="img" aria-label="Most requested skills on 2026-12-29" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 534" role="img" aria-label="Most requested skills on 2026-12-30" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="760" height="534" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="24" y="32" font-size="17" font-weight="600" fill="#1f2328">Most requested skills</text>
-<text x="24" y="52" font-size="12" fill="#59636e">Share of 259 tech job posts, 2026-12-29</text>
+<text x="24" y="52" font-size="12" fill="#59636e">Share of 250 tech job posts, 2026-12-30</text>
 <text x="736" y="52" font-size="12" fill="#59636e" text-anchor="end">Last 30 days</text>
 <text x="140" y="83" font-size="13" fill="#1f2328" text-anchor="end">Python</text>
 <rect x="152" y="70" width="330.0" height="18" rx="3" fill="#0969da"/>
-<text x="490.0" y="83" font-size="12" fill="#59636e">52%</text>
-<polyline points="600.0,83.3 619.4,84.1 638.9,87.0 658.3,75.1 677.7,79.3 697.1,82.1 716.6,74.0 736.0,71.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="490.0" y="83" font-size="12" fill="#59636e">54%</text>
+<polyline points="600.0,84.1 617.0,84.8 634.0,87.0 651.0,77.9 668.0,81.1 685.0,83.2 702.0,77.0 719.0,74.7 736.0,71.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="140" y="113" font-size="13" fill="#1f2328" text-anchor="end">AWS</text>
-<rect x="152" y="100" width="200.4" height="18" rx="3" fill="#0969da"/>
-<text x="360.4" y="113" font-size="12" fill="#59636e">32%</text>
-<polyline points="600.0,108.7 619.4,101.0 638.9,108.4 658.3,106.3 677.7,105.9 697.1,117.0 716.6,110.7 736.0,101.7" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="143" font-size="13" fill="#1f2328" text-anchor="end">Machine learning</text>
-<rect x="152" y="130" width="185.8" height="18" rx="3" fill="#0969da"/>
-<text x="345.8" y="143" font-size="12" fill="#59636e">29%</text>
-<polyline points="600.0,144.1 619.4,139.9 638.9,147.0 658.3,141.3 677.7,137.0 697.1,131.0 716.6,133.9 736.0,134.1" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="173" font-size="13" fill="#1f2328" text-anchor="end">CI/CD</text>
-<rect x="152" y="160" width="176.0" height="18" rx="3" fill="#0969da"/>
-<text x="336.0" y="173" font-size="12" fill="#59636e">28%</text>
-<polyline points="600.0,173.5 619.4,165.8 638.9,170.2 658.3,161.0 677.7,161.0 697.1,175.0 716.6,177.0 736.0,169.3" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="203" font-size="13" fill="#1f2328" text-anchor="end">Kubernetes</text>
-<rect x="152" y="190" width="173.6" height="18" rx="3" fill="#0969da"/>
-<text x="333.6" y="203" font-size="12" fill="#59636e">27%</text>
-<polyline points="600.0,191.0 619.4,193.8 638.9,195.2 658.3,203.0 677.7,204.8 697.1,207.0 716.6,200.6 736.0,197.5" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<rect x="152" y="100" width="212.7" height="18" rx="3" fill="#0969da"/>
+<text x="372.7" y="113" font-size="12" fill="#59636e">35%</text>
+<polyline points="600.0,110.6 617.0,104.6 634.0,110.3 651.0,108.7 668.0,108.4 685.0,117.0 702.0,112.1 719.0,105.2 736.0,101.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="143" font-size="13" fill="#1f2328" text-anchor="end">CI/CD</text>
+<rect x="152" y="130" width="205.3" height="18" rx="3" fill="#0969da"/>
+<text x="365.3" y="143" font-size="12" fill="#59636e">34%</text>
+<polyline points="600.0,144.2 617.0,138.0 634.0,141.5 651.0,134.1 668.0,134.1 685.0,145.4 702.0,147.0 719.0,140.8 736.0,131.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="173" font-size="13" fill="#1f2328" text-anchor="end">Kubernetes</text>
+<rect x="152" y="160" width="158.9" height="18" rx="3" fill="#0969da"/>
+<text x="318.9" y="173" font-size="12" fill="#59636e">26%</text>
+<polyline points="600.0,161.0 617.0,163.8 634.0,165.2 651.0,173.0 668.0,174.8 685.0,177.0 702.0,170.6 719.0,167.5 736.0,170.6" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="203" font-size="13" fill="#1f2328" text-anchor="end">Machine learning</text>
+<rect x="152" y="190" width="156.4" height="18" rx="3" fill="#0969da"/>
+<text x="316.4" y="203" font-size="12" fill="#59636e">26%</text>
+<polyline points="600.0,204.1 617.0,199.9 634.0,207.0 651.0,201.3 668.0,197.0 685.0,191.0 702.0,193.9 719.0,194.1 736.0,202.9" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="140" y="233" font-size="13" fill="#1f2328" text-anchor="end">LLMs</text>
 <rect x="152" y="220" width="149.1" height="18" rx="3" fill="#0969da"/>
 <text x="309.1" y="233" font-size="12" fill="#59636e">24%</text>
-<polyline points="600.0,222.8 619.4,221.0 638.9,237.0 658.3,225.0 677.7,229.1 697.1,232.1 716.6,235.8 736.0,232.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="263" font-size="13" fill="#1f2328" text-anchor="end">Azure</text>
-<rect x="152" y="250" width="141.8" height="18" rx="3" fill="#0969da"/>
-<text x="301.8" y="263" font-size="12" fill="#59636e">22%</text>
-<polyline points="600.0,267.0 619.4,256.3 638.9,258.7 658.3,254.7 677.7,251.0 697.1,257.7 716.6,258.5 736.0,252.5" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<polyline points="600.0,222.8 617.0,221.0 634.0,237.0 651.0,225.0 668.0,229.1 685.0,232.1 702.0,235.8 719.0,232.0 736.0,230.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="263" font-size="13" fill="#1f2328" text-anchor="end">TypeScript</text>
+<rect x="152" y="250" width="139.3" height="18" rx="3" fill="#0969da"/>
+<text x="299.3" y="263" font-size="12" fill="#59636e">23%</text>
+<polyline points="600.0,262.5 617.0,260.7 634.0,261.4 651.0,251.0 668.0,255.2 685.0,263.7 702.0,267.0 719.0,266.9 736.0,258.1" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="140" y="293" font-size="13" fill="#1f2328" text-anchor="end">SQL</text>
 <rect x="152" y="280" width="129.6" height="18" rx="3" fill="#0969da"/>
-<text x="289.6" y="293" font-size="12" fill="#59636e">20%</text>
-<polyline points="600.0,297.0 619.4,291.8 638.9,287.2 658.3,282.9 677.7,284.1 697.1,281.0 716.6,287.0 736.0,286.9" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="323" font-size="13" fill="#1f2328" text-anchor="end">GCP</text>
+<text x="289.6" y="293" font-size="12" fill="#59636e">21%</text>
+<polyline points="600.0,297.0 617.0,291.8 634.0,287.2 651.0,282.9 668.0,284.1 685.0,281.0 702.0,287.0 719.0,286.9 736.0,285.4" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="323" font-size="13" fill="#1f2328" text-anchor="end">Azure</text>
 <rect x="152" y="310" width="122.2" height="18" rx="3" fill="#0969da"/>
-<text x="282.2" y="323" font-size="12" fill="#59636e">19%</text>
-<polyline points="600.0,323.6 619.4,318.5 638.9,327.0 658.3,322.2 677.7,322.3 697.1,321.9 716.6,314.1 736.0,311.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="353" font-size="13" fill="#1f2328" text-anchor="end">TypeScript</text>
-<rect x="152" y="340" width="119.8" height="18" rx="3" fill="#0969da"/>
-<text x="279.8" y="353" font-size="12" fill="#59636e">19%</text>
-<polyline points="600.0,352.5 619.4,350.7 638.9,351.4 658.3,341.0 677.7,345.2 697.1,353.7 716.6,357.0 736.0,356.9" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="383" font-size="13" fill="#1f2328" text-anchor="end">Docker</text>
-<rect x="152" y="370" width="112.4" height="18" rx="3" fill="#0969da"/>
-<text x="272.4" y="383" font-size="12" fill="#59636e">18%</text>
-<polyline points="600.0,371.0 619.4,378.6 638.9,376.0 658.3,380.7 677.7,387.0 697.1,383.0 716.6,382.5 736.0,380.6" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="282.2" y="323" font-size="12" fill="#59636e">20%</text>
+<polyline points="600.0,327.0 617.0,316.3 634.0,318.7 651.0,314.7 668.0,311.0 685.0,317.7 702.0,318.5 719.0,312.5 736.0,318.5" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="353" font-size="13" fill="#1f2328" text-anchor="end">React</text>
+<rect x="152" y="340" width="122.2" height="18" rx="3" fill="#0969da"/>
+<text x="282.2" y="353" font-size="12" fill="#59636e">20%</text>
+<polyline points="600.0,341.0 617.0,352.7 634.0,357.0 651.0,350.6 668.0,351.9 685.0,352.2 702.0,352.4 719.0,351.6 736.0,344.1" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="383" font-size="13" fill="#1f2328" text-anchor="end">GCP</text>
+<rect x="152" y="370" width="119.8" height="18" rx="3" fill="#0969da"/>
+<text x="279.8" y="383" font-size="12" fill="#59636e">20%</text>
+<polyline points="600.0,383.7 617.0,378.9 634.0,387.0 651.0,382.4 668.0,382.5 685.0,382.1 702.0,374.7 719.0,371.7 736.0,371.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="140" y="413" font-size="13" fill="#1f2328" text-anchor="end">PostgreSQL</text>
-<rect x="152" y="400" width="107.6" height="18" rx="3" fill="#0969da"/>
-<text x="267.6" y="413" font-size="12" fill="#59636e">17%</text>
-<polyline points="600.0,409.3 619.4,417.0 638.9,412.3 658.3,416.4 677.7,412.2 697.1,401.5 716.6,401.0 736.0,406.9" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
-<text x="140" y="443" font-size="13" fill="#1f2328" text-anchor="end">React</text>
-<rect x="152" y="430" width="102.7" height="18" rx="3" fill="#0969da"/>
-<text x="262.7" y="443" font-size="12" fill="#59636e">16%</text>
-<polyline points="600.0,431.0 619.4,442.7 638.9,447.0 658.3,440.6 677.7,441.9 697.1,442.2 716.6,442.4 736.0,441.6" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<rect x="152" y="400" width="110.0" height="18" rx="3" fill="#0969da"/>
+<text x="270.0" y="413" font-size="12" fill="#59636e">18%</text>
+<polyline points="600.0,409.3 617.0,417.0 634.0,412.3 651.0,416.4 668.0,412.2 685.0,401.5 702.0,401.0 719.0,406.9 736.0,403.7" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140" y="443" font-size="13" fill="#1f2328" text-anchor="end">Docker</text>
+<rect x="152" y="430" width="107.6" height="18" rx="3" fill="#0969da"/>
+<text x="267.6" y="443" font-size="12" fill="#59636e">18%</text>
+<polyline points="600.0,431.0 617.0,438.6 634.0,436.0 651.0,440.7 668.0,447.0 685.0,443.0 702.0,442.5 719.0,440.6 736.0,440.9" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="140" y="473" font-size="13" fill="#1f2328" text-anchor="end">Terraform</text>
-<rect x="152" y="460" width="88.0" height="18" rx="3" fill="#0969da"/>
-<text x="248.0" y="473" font-size="12" fill="#59636e">14%</text>
-<polyline points="600.0,473.3 619.4,461.0 638.9,469.1 658.3,467.7 677.7,469.2 697.1,477.0 716.6,470.0 736.0,467.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<rect x="152" y="460" width="78.2" height="18" rx="3" fill="#0969da"/>
+<text x="238.2" y="473" font-size="12" fill="#59636e">13%</text>
+<polyline points="600.0,473.3 617.0,461.0 634.0,469.1 651.0,467.7 668.0,469.2 685.0,477.0 702.0,470.0 719.0,467.0 736.0,470.1" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="140" y="503" font-size="13" fill="#1f2328" text-anchor="end">Java</text>
-<rect x="152" y="490" width="85.6" height="18" rx="3" fill="#0969da"/>
-<text x="245.6" y="503" font-size="12" fill="#59636e">14%</text>
-<polyline points="600.0,491.0 619.4,499.2 638.9,507.0 658.3,502.4 677.7,494.7 697.1,493.5 716.6,499.8 736.0,507.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
+<rect x="152" y="490" width="66.0" height="18" rx="3" fill="#0969da"/>
+<text x="226.0" y="503" font-size="12" fill="#59636e">11%</text>
+<polyline points="600.0,491.0 617.0,496.4 634.0,501.5 651.0,498.5 668.0,493.4 685.0,492.6 702.0,496.8 719.0,501.5 736.0,507.0" fill="none" stroke="#1a7f37" stroke-width="1.5"/>
 </svg>
