@@ -5,25 +5,25 @@ Which skills do tech job posts ask for right now? A scheduled Python script chec
 ![Most requested skills](chart.svg)
 
 <!-- stats:start -->
-**Last update:** 2026-12-31 · **Job posts analysed:** 269 · **Sources that responded:** Remotive, Arbeitnow, Jobicy · **Days tracked:** 10
+**Last update:** 2027-01-01 · **Job posts analysed:** 287 · **Sources that responded:** Remotive, Arbeitnow, Jobicy · **Days tracked:** 11
 
 | # | Skill | Posts | Share | vs 7 updates ago |
 |--:|---|--:|--:|--:|
-| 1 | Python | 137 | 50.9% | +5.0 pts |
-| 2 | CI/CD | 78 | 29.0% | +1.6 pts |
-| 3 | AWS | 76 | 28.3% | +0.5 pts |
-| 4 | Kubernetes | 65 | 24.2% | -4.3 pts |
-| 5 | LLMs | 64 | 23.8% | +2.4 pts |
-| 6 | TypeScript | 61 | 22.7% | +1.3 pts |
-| 7 | Machine learning | 60 | 22.3% | -1.5 pts |
-| 8 | SQL | 55 | 20.4% | +0.2 pts |
-| 9 | React | 54 | 20.1% | +6.6 pts |
-| 10 | PostgreSQL | 49 | 18.2% | +2.9 pts |
-| 11 | Docker | 45 | 16.7% | -3.9 pts |
-| 12 | GCP | 43 | 16.0% | +2.8 pts |
-| 13 | Azure | 40 | 14.9% | -5.1 pts |
-| 14 | Kotlin | 38 | 14.1% | +8.8 pts |
-| 15 | Java | 34 | 12.6% | -0.9 pts |
+| 1 | Python | 172 | 59.9% | +9.4 pts |
+| 2 | AWS | 83 | 28.9% | -0.1 pts |
+| 3 | Machine learning | 81 | 28.2% | +1.9 pts |
+| 4 | CI/CD | 80 | 27.9% | -3.9 pts |
+| 5 | Kubernetes | 76 | 26.5% | +1.6 pts |
+| 6 | TypeScript | 69 | 24.0% | -1.9 pts |
+| 7 | LLMs | 65 | 22.6% | -4.0 pts |
+| 8 | PostgreSQL | 60 | 20.9% | +6.9 pts |
+| 9 | React | 56 | 19.5% | +2.8 pts |
+| 10 | SQL | 54 | 18.8% | -3.7 pts |
+| 11 | GCP | 52 | 18.1% | +3.1 pts |
+| 12 | Azure | 49 | 17.1% | -4.4 pts |
+| 13 | Docker | 49 | 17.1% | -0.7 pts |
+| 14 | Terraform | 47 | 16.4% | +2.7 pts |
+| 15 | Linux | 40 | 13.9% | +4.0 pts |
 <!-- stats:end -->
 
 ## How it works
